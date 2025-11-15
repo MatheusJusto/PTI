@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard — Serviços</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="left">
+      <div class="logo">S</div>
+      <div class="product">
+        <h1>Serviços</h1>
+        <p class="muted">Painel</p>
+      </div>
+    </div>
+    <div class="right">
+      <div id="userName" class="user">Usuário</div>
+      <button id="logout" class="btn">Sair</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+      <div class="card">
+        <h3>Minhas Solicitações</h3>
+        <div id="listaSolicitacoes" class="list empty"></div>
+      </div>
+      <div class="card">
+        <h3>Solicitações Disponíveis</h3>
+        <div id="listaSolicitacoesDisponiveis" class="list empty"></div>
+      </div>
+      <div class="card big">
+        <h3>Minhas Propostas</h3>
+        <div id="listaMinhasPropostas" class="list empty"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

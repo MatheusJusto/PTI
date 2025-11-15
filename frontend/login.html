@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Entrar — Serviços</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <main class="wrap">
+    <div class="card">
+      <div class="brand">
+        <div class="logo">S</div>
+        <div class="brand-text">
+          <h1>Serviços</h1>
+          <p class="tag">Encontre profissionais com rapidez</p>
+        </div>
+      </div>
+
+      <form id="loginForm" class="form" autocomplete="on">
+        <div id="alert" class="alert" style="display:none;"></div>
+
+        <label class="field">
+          <span>Email</span>
+          <input id="email" type="email" placeholder="seu@exemplo.com" required />
+        </label>
+
+        <label class="field">
+          <span>Senha</span>
+          <input id="senha" type="password" placeholder="••••••••" required minlength="6" />
+        </label>
+
+        <button class="btn primary" type="submit">Entrar</button>
+
+        <div class="row between small">
+          <a href="#" id="btnOpenRegister" class="link">Criar conta</a>
+          <a href="#" class="link">Esqueci a senha</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Register modal -->
+    <div id="modalRegister" class="modal" aria-hidden="true">
+      <div class="modal-card">
+        <button class="close" id="closeRegister" title="Fechar">✕</button>
+        <h2>Criar conta</h2>
+        <div id="registerAlert" class="alert" style="display:none;"></div>
+        <form id="formRegister" class="form">
+          <label class="field"><span>Nome completo</span><input id="regNome" required></label>
+          <label class="field"><span>Email</span><input id="regEmail" type="email" required></label>
+          <label class="field"><span>Senha</span><input id="regSenha" type="password" minlength="6" required></label>
+          <label class="field"><span>Telefone (opcional)</span><input id="regTelefone"></label>
+          <label class="field"><span>Tipo</span>
+            <select id="regTipo" required>
+              <option value="">Selecione...</option>
+              <option value="cliente">Cliente</option>
+              <option value="prestador">Prestador</option>
+            </select>
+          </label>
+          <div id="areaPrestador" style="display:none;">
+            <label class="field"><span>Categoria</span><select id="regCategoria"><option>Carregando...</option></select></label>
+            <label class="field"><span>Valor por hora (R$)</span><input id="regValorHora" type="number" step="0.01"></label>
+          </div>
+          <div class="row">
+            <button class="btn" type="button" id="cancelRegister">Cancelar</button>
+            <button class="btn primary" type="submit">Cadastrar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>

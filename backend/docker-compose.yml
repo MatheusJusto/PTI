@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  backend:
+    build: .
+    container_name: servicos-backend
+    restart: always
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./.env 
+    environment:
+      DATABASE_URL: postgres://postgres:5712@db:5432/app_servicos
+    depends_on:
+      - db
+    volumes:
+      - ./:/app
+
+  db:
+    image: postgres:16
+    container_name: servicos_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 5712
+      POSTGRES_DB: app_servicos
+    ports:
+      - "5432:5432"
+    volumes:
+
+      - ../DB.sql:/docker-entrypoint-initdb.d/DB.sql
+      - dbdata:/var/lib/postgresql/data
+
+volumes:
+  dbdata:
